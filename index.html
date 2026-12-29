@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoon AI Studio</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#15152d,#29204b);
+  color: white;
+}
+.container {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 25px;
+}
+h1 { text-align:center; color:#ffcc70; }
+p { text-align:center; color:#ddd; }
+.card {
+  background:#ffffff12;
+  padding:22px;
+  border-radius:18px;
+}
+label { display:block; margin-top:18px; }
+textarea, select {
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+  border-radius:9px;
+  border:0;
+  box-sizing:border-box;
+  font-size:16px;
+}
+button {
+  width:100%;
+  padding:15px;
+  margin-top:22px;
+  border:0;
+  border-radius:10px;
+  background:#ffbd59;
+  font-size:17px;
+  font-weight:bold;
+}
+#output {
+  white-space:pre-wrap;
+  background:#111;
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+  overflow-wrap:anywhere;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎬 Cartoon AI Studio</h1>
+<p>Create your own 3D cartoon story prompts</p>
+
+<div class="card">
+<label>Your Story</label>
+<textarea id="story" rows="5"
+placeholder="Write your cartoon story..."></textarea>
+
+<label>Story Mood</label>
+<select id="mood">
+<option>Emotional</option>
+<option>Funny</option>
+<option>Adventure</option>
+<option>Inspirational</option>
+<option>Suspense</option>
+</select>
+
+<label>Video Duration</label>
+<select id="duration">
+<option>5 seconds</option>
+<option>8 seconds</option>
+<option>10 seconds</option>
+</select>
+
+<label>Camera Style</label>
+<select id="camera">
+<option>Cinematic Camera</option>
+<option>Close-up Shots</option>
+<option>Smooth Camera Movement</option>
+<option>Dynamic Camera</option>
+</select>
+
+<button onclick="generate()">Generate Cartoon Prompt</button>
+<div id="output">Your prompt will appear here.</div>
+<button onclick="copyPrompt()">Copy Prompt</button>
+</div>
+</div>
+
+<script>
+function generate() {
+ const story = document.getElementById("story").value.trim();
+ if (!story) {
+  alert("Please enter your story!");
+  return;
+ }
+ const mood = document.getElementById("mood").value;
+ const duration = document.getElementById("duration").value;
+ const camera = document.getElementById("camera").value;
+
+ const prompt = `Create a ${duration} 3D animated cartoon video.
+
+STORY:
+${story}
+
+STYLE:
+Cute premium 3D cartoon, large expressive eyes,
+soft rounded characters, colourful cinematic environment,
+detailed props, smooth natural animation and beautiful lighting.
+
+MOOD: ${mood}
+CAMERA: ${camera}
+FORMAT: Vertical 9:16, high-quality visuals.
+
+Maintain consistent characters, clothing and colours.
+Use expressive emotions and cinematic storytelling.
+No unwanted text, logos or watermarks.`;
+
+ document.getElementById("output").textContent = prompt;
+}
+function copyPrompt() {
+ const text = document.getElementById("output").textContent;
+ navigator.clipboard.writeText(text)
+ .then(() => alert("Prompt copied!"))
+ .catch(() => alert("Please select and copy the prompt manually."));
+}
+</script>
+</body>
+</html>
